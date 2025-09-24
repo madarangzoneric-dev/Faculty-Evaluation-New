@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datamex - Sign In</title>
+    <style>
+        /* Dark/Reddish Color Palette */
+        :root {
+            --bg-light: #ffffff;
+            --bg-dark: #121212;
+            --primary-text: #ffffff;
+            --secondary-text: #e0e0e0;
+            --accent-color: #e62f59; /* Red Button */
+            --accent-hover: #f55d78; 
+            --input-bg: rgba(255, 255, 255, 0.1);
+            --input-border: rgba(255, 255, 255, 0.3);
+            --radius: 10px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-text);
+            /* Background Image Setup: Assume you have this image */
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(139, 0, 0, 0.3)), url('photo-1568142402902-1298fe147da9.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .container {
+            display: flex;
+            max-width: 950px;
+            width: 90%;
+            height: 550px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Welcome Section (Left) */
+        .welcome-section {
+            flex: 1;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.7); /* Mas dark overlay */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            color: var(--primary-text);
+        }
+
+        .welcome-section p {
+            font-size: 1.1em;
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: var(--secondary-text);
+            margin-right: 15px;
+            font-size: 1.5em;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary-text);
+            margin-bottom: 10px;
+        }
+
+        /* Sign In Section (Right) */
+        .signin-section {
+            flex: 1;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .signin-section h2 {
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--primary-text);
+            text-align: center; /* Centered Title */
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid var(--input-border);
+            border-radius: var(--radius);
+            background: var(--input-bg);
+            color: var(--primary-text);
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: var(--secondary-text);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        /* Placeholder for icons (using text/emoji for simplicity if no library is linked) */
+        .input-group span.icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-text);
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .options a {
+            color: var(--secondary-text);
+            text-decoration: none;
+        }
+
+        .options a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Button Style */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(230, 47, 89, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 6px 20px rgba(245, 93, 120, 0.6);
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                width: 95%;
+            }
+            .welcome-section {
+                padding: 30px;
+                text-align: center;
+            }
+            .signin-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="welcome-section">
+            <div class="brand-logo">Datamex</div>
+            <h1>Welcome!</h1>
+            <p style="font-size: 1.4em;">Faculty Evaluation System.</p>
+            <p>Please sign in to proceed with the Faculty Performance Evaluation.</p>
+            <div class="social-icons">
+                <a href="#">in</a> 
+                <a href="#">f</a> 
+                <a href="#"></a> 
+            </div>
+        </div>
+        <div class="signin-section">
+            <h2>Student Sign In</h2>
+
+            <form id="loginForm" onsubmit="event.preventDefault(); proceedToEvaluation();">
+                
+                <div class="input-group">
+                    <span class="icon">✉</span>
+                    <input type="email" id="email" placeholder="Enter Your School Email (e.g. @datamex.edu.ph)" required>
+                </div>
+                
+                <div class="options">
+                    <label>
+                        <input type="checkbox" checked style="margin-right: 5px;"> Remember me
+                    </label>
+                    <a href="teacher_dashboard.html" style="color: var(--accent-color);">Teacher/Admin Dashboard</a>
+                </div>
+
+                <button type="submit" class="btn">Proceed to Evaluation</button>
+            </form>
+
+            <p class="note">No account needed. This is for demo only.</p>
+        </div>
+    </div>
+
+    <script>
+        const LOGGED_IN_EMAIL_KEY = 'datamex_current_email'; 
+
+        function proceedToEvaluation() {
+            const email = document.getElementById('email').value.trim();
+            if (email) {
+                // I-save ang email sa localStorage bago mag-redirect
+                localStorage.setItem(LOGGED_IN_EMAIL_KEY, email);
+                // I-redirect sa evaluation page
+                window.location.href = 'evaluation.html';
+            } else {
+                alert('Please enter your school email.');
+            }
+        }
+    </script>
+
+</body>
+</html>

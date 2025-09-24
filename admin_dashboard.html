@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Datamex — Admin Panel</title>
+<style>
+  /* Dark/Reddish Color Palette (Sinundan ang theme ng index.html) */
+  :root{
+    --bg-dark-overlay: rgba(0, 0, 0, 0.6); 
+    --text-light: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --card-bg: rgba(255, 255, 255, 0.05); /* Transparent dark background */
+    --input-border: rgba(255, 255, 255, 0.3);
+    --input-focus: #f55d78; 
+    --accent-color: #e62f59; /* Red Button */
+    --accent-hover: #f55d78; 
+    --radius: 10px;        
+    --shadow: 0 4px 15px rgba(0,0,0,0.4); 
+  }
+  
+  /* Base Styles with Background Image */
+  *{box-sizing:border-box;font-family:'Arial',sans-serif}
+  body{
+    margin:0;
+    color:var(--text-light);
+    line-height:1.6;
+    /* Background Image Setup */
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(139, 0, 0, 0.3)), url('photo-1568142402902-1298fe147da9.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap{max-width:900px;margin:30px auto;padding:25px;background-color:var(--bg-dark-overlay);border-radius:var(--radius);box-shadow:var(--shadow);}
+  
+  /* Header Styles */
+  header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid var(--input-border);}
+  .brand{display:flex;gap:15px;align-items:center}
+  .logo{
+    width:50px;height:50px;border-radius:var(--radius);
+    background-color:var(--accent-color);
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-weight:600;font-size:16px;
+    box-shadow:var(--shadow);
+  }
+  h1{margin:0;font-size:24px;color:var(--text-light);font-weight:700;}
+  p.lead{margin:0;color:var(--text-muted);font-size:16px;}
+  h3{margin-top:0;margin-bottom:15px;font-size:18px;color:var(--text-light);font-weight:600;}
+
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:25px}
+  
+  /* Card/Form Background */
+  .card{background-color:var(--card-bg);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--input-border);}
+  
+  label{display:block;font-size:14px;color:var(--text-light);margin-bottom:8px;font-weight:500;}
+  
+  /* Input/Select Styles */
+  input[type="text"], select{
+    width:100%;padding:12px;border-radius:var(--radius);border:1px solid var(--input-border);
+    background-color:rgba(0, 0, 0, 0.2);
+    color:var(--text-light);margin-bottom:15px;
+    font-size:16px;
+  }
+  input[type="text"]:focus, select:focus{
+    outline:none;border-color:var(--input-focus);
+    box-shadow: 0 0 0 2px rgba(245, 93, 120, 0.5);
+  }
+  
+  /* Button Styles */
+  .btn{
+    display:inline-block;padding:12px 18px;background-color:var(--accent-color);color:white;
+    border-radius:var(--radius);border:0;cursor:pointer;font-weight:600;font-size:16px;
+    transition:background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    box-shadow: 0 4px 15px rgba(230, 47, 89, 0.4);
+  }
+  .btn:hover{background-color:var(--accent-hover);box-shadow: 0 6px 20px rgba(245, 93, 120, 0.6);}
+  .btn.ghost{
+    background:transparent;border:1px solid var(--input-border);color:var(--text-muted);
+    box-shadow:none;
+    padding:8px 12px;
+    font-size:14px;
+  }
+  .btn.ghost:hover{background-color:rgba(255, 255, 255, 0.1);border-color:var(--accent-color);color:var(--accent-color);box-shadow:none;}
+  
+  /* Table Styles */
+  .admin-table{width:100%;border-collapse:collapse;margin-top:15px;color:var(--text-muted)}
+  .admin-table th, .admin-table td{
+    padding:12px;
+    border-bottom:1px solid var(--input-border);
+    text-align:left;
+    font-size:14px
+  }
+  .admin-table th{color:var(--text-light);font-weight:600;}
+  .admin-table td button{font-size:13px; padding: 6px 10px;}
+
+  .form-group{margin-bottom:15px}
+  .flex-row{display:flex;gap:10px;align-items:center}
+  
+  /* Small Note/Text Styles */
+  .card small.note, .card .lead {color:var(--text-muted);}
+  .card div#storageInfo {color:var(--text-muted);}
+
+  /* Responsive */
+  @media (max-width:800px){
+    .grid{grid-template-columns:1fr; gap:20px;}
+    .wrap{padding:15px; margin:20px auto;}
+    header{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">DM</div>
+        <div>
+          <h1>Admin Panel — Faculty Evaluation</h1>
+          <p class="lead">Add &amp; manage teachers for evaluation</p>
+        </div>
+      </div>
+      <div><a class="btn" href="evaluation.html">Open Evaluation</a></div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <div class="card">
+          <h3>Teachers</h3>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Teacher</th><th>Subject(s)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="teacherTableBody"></tbody>
+          </table>
+          <small class="note">These teachers are saved locally in your browser for this demo.</small>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h3>Export All Evaluations</h3>
+          <p class="lead">Export entire dataset stored in browser (demo). In full system, admin will export server data.</p>
+          <div class="flex-row">
+            <button class="btn" onclick="exportData()">Export All (CSV)</button>
+            <button class="btn ghost" onclick="clearAllData()">Clear All Records</button>
+          </div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Add New Teacher</h3>
+          <div class="form-group">
+            <label for="newTeacherName">Full Name</label>
+            <input id="newTeacherName" type="text" placeholder="e.g., Sir Loui">
+          </div>
+          <div class="form-group">
+            <label for="newTeacherSubjects">Subject(s)</label>
+            <input id="newTeacherSubjects" type="text" placeholder="e.g., Mobile Tech, Data Com">
+          </div>
+          <button class="btn" onclick="addTeacher()">Add Teacher</button>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Storage Info</h3>
+          <div id="storageInfo"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Datamex College of Saint Adeline • Faculty Performance Evaluation Prototype</footer>
+  </div>
+<script>
+const TEACHERS_KEY = 'datamex_teachers_v1';
+const EVALUATIONS_KEY = 'datamex_evaluations_v1';
+const QUESTIONS = [
+  "The teacher explains the lesson clearly.",
+  "The teacher is approachable and helpful.",
+  "The teacher starts and ends the class on time.",
+  "The teacher uses effective teaching methods.",
+  "Overall, I am satisfied with this teacher’s performance."
+];
+
+
+function loadTeachers(){
+    try {
+        const stored = JSON.parse(localStorage.getItem(TEACHERS_KEY));
+        if (stored && stored.length > 0) return stored;
+    } catch(e) { console.error("Error loading teachers from local storage:", e); }
+    return [
+      {id:1, name:'Sir Loui', subjects:['Mobile Tech', 'Data Com', 'Software Engineering', 'SIA']},
+      {id:2, name:'Sir Francia', subjects:['Human Interaction 2']},
+      {id:3, name:'Maam Mariane', subjects:['Morality', 'Values']},
+    ];
+}
+
+function saveTeachers(teachers){
+    localStorage.setItem(TEACHERS_KEY, JSON.stringify(teachers));
+    renderTeachers();
+    updateStorageInfo();
+}
+
+function loadEvaluations(){
+    try {
+        return JSON.parse(localStorage.getItem(EVALUATIONS_KEY)) || [];
+    } catch(e) { console.error("Error loading evaluations from local storage:", e); return []; }
+}
+
+function renderTeachers(){
+    const teachers = loadTeachers();
+    const tableBody = document.getElementById('teacherTableBody');
+    tableBody.innerHTML = '';
+    teachers.forEach(teacher => {
+        const row = document.createElement('tr');
+        const subjects = Array.isArray(teacher.subjects) ? teacher.subjects.join(', ') : teacher.subjects;
+        row.innerHTML = `
+            <td style="color:var(--text-light);">${teacher.name}</td>
+            <td>${subjects}</td>
+            <td>
+                <button class="btn ghost" onclick="removeTeacher(${teacher.id})">Remove</button>
+            </td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+function addTeacher(){
+    const nameInput = document.getElementById('newTeacherName');
+    const subjectsInput = document.getElementById('newTeacherSubjects');
+    const name = nameInput.value.trim();
+    const subjectsStr = subjectsInput.value.trim();
+
+    if (name === '' || subjectsStr === ''){
+        alert('Please fill out all fields.');
+        return;
+    }
+
+    const teachers = loadTeachers();
+    const newId = teachers.length > 0 ? Math.max(...teachers.map(t => t.id)) + 1 : 1;
+    const newSubjects = subjectsStr.split(',').map(s => s.trim()).filter(s => s !== '');
+
+    const newTeacher = {
+        id: newId,
+        name: name,
+        subjects: newSubjects
+    };
+    teachers.push(newTeacher);
+    saveTeachers(teachers);
+
+    nameInput.value = '';
+    subjectsInput.value = '';
+}
+
+function removeTeacher(id){
+    if(confirm('Are you sure you want to remove this teacher? All associated evaluations will remain in the database.')){
+        const teachers = loadTeachers().filter(t => t.id !== id);
+        saveTeachers(teachers);
+    }
+}
+
+function updateStorageInfo(){
+    const teachers = loadTeachers();
+    const evaluations = loadEvaluations();
+    const infoDiv = document.getElementById('storageInfo');
+    infoDiv.innerHTML = `Teachers saved: ${teachers.length}<br>Evaluations stored: ${evaluations.length}`;
+}
+
+function exportData(){
+    const evaluations = loadEvaluations();
+    if (evaluations.length === 0){
+        alert('No data to export.');
+        return;
+    }
+
+    // Isinama ang 'Time Submitted'
+    const headers = ["ID", "Student Name", "Section", "Teacher ID", "Subject", "Date Submitted", "Time Submitted", ...QUESTIONS.map((_, i) => `Q${i+1}_Score`)];
+    const rows = evaluations.map(eval => {
+        const answersStr = eval.answers.join('|'); // Pagsama-samahin ang scores
+        return [
+            eval.eval_id,
+            `"${eval.studentName}"`,
+            `"${eval.section}"`,
+            eval.teacherId,
+            `"${eval.subject}"`,
+            eval.date_submitted || '',
+            eval.time_submitted || '', // Idinagdag ang time
+            ...eval.answers
+        ];
+    });
+
+    // Pinalitan ang format ng CSV content para tama ang pag-handle ng strings/numbers
+    const csvContent = "data:text/csv;charset=utf-8," 
+        + headers.map(h => `"${h}"`).join(",") + "\n"
+        + rows.map(e => e.map(item => `"${item}"`).join(",")).join("\n");
+    
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "datamex_all_evaluations.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function clearAllData(){
+    if(confirm('Are you sure you want to clear ALL evaluations and teachers from local storage? This action cannot be undone.')){
+        localStorage.removeItem(EVALUATIONS_KEY);
+        localStorage.removeItem(TEACHERS_KEY);
+        localStorage.removeItem('datamex_form_state');
+        renderTeachers();
+        updateStorageInfo();
+        alert('All local data has been cleared.');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderTeachers();
+    updateStorageInfo();
+});
+</script>
+</body>
+</html>

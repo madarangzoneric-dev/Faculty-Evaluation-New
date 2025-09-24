@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Datamex — Faculty Evaluation</title>
+<style>
+  /* Dark/Reddish Color Palette (Sinundan ang theme ng index.html) */
+  :root{
+    --bg-dark-overlay: rgba(0, 0, 0, 0.6); 
+    --text-light: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.7);
+    --card-bg: rgba(255, 255, 255, 0.05); /* Transparent dark background */
+    --input-border: rgba(255, 255, 255, 0.3);
+    --input-focus: #f55d78; 
+    --accent-color: #e62f59; /* Red Button */
+    --accent-hover: #f55d78; 
+    --radius: 10px;        
+    --shadow: 0 4px 15px rgba(0,0,0,0.4); 
+  }
+  
+  /* Base Styles with Background Image */
+  *{box-sizing:border-box;font-family:'Arial',sans-serif}
+  body{
+    margin:0;
+    color:var(--text-light);
+    line-height:1.6;
+    /* Full Background Image Setup galing sa index.html */
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(139, 0, 0, 0.3)), url('photo-1568142402902-1298fe147da9.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .wrap{max-width:900px;margin:30px auto;padding:25px;background-color:var(--bg-dark-overlay);border-radius:var(--radius);box-shadow:var(--shadow);}
+  
+  /* Header Styles */
+  header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid var(--input-border);}
+  .brand{display:flex;gap:15px;align-items:center}
+  .logo{
+    width:80px;height:80px;border-radius:var(--radius);
+    background-color:var(--accent-color);
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-weight:600;font-size:16px;
+    box-shadow:var(--shadow);
+  }
+  h1{margin:0;font-size:24px;color:var(--text-light);font-weight:700;}
+  p.lead{margin:0;font-size:16px;}
+  .help small{color:var(--text-muted)}
+  /* In-line Help/Button Wrapper */
+  .header-actions{display: flex; gap: 10px; align-items: center;}
+  .help{font-size:15px;color:var(--text-light);}
+
+
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:25px}
+  
+  /* Card/Form Background */
+  .card{background-color:var(--card-bg);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--input-border);}
+  
+  label{display:block;font-size:14px;color:var(--text-light);margin-bottom:8px;font-weight:500;}
+  input[type="text"], select{
+    width:100%;padding:12px;border-radius:var(--radius);border:1px solid var(--input-border);
+    background-color:rgba(0, 0, 0, 0.2); /* Mas dark pa ng konti */
+    color:var(--text-light);margin-bottom:15px;
+    font-size:16px;
+  }
+  input[type="text"]:focus, select:focus{
+    outline:none;border-color:var(--input-focus);
+    box-shadow: 0 0 0 2px rgba(245, 93, 120, 0.5); /* focus glow */
+  }
+
+  .questions{display:flex;flex-direction:column;gap:15px}
+  /* Question box design */
+  .q{padding:15px;border-radius:var(--radius);background-color:rgba(255, 255, 255, 0.1);border:1px solid var(--input-border);}
+  .q p{margin:0 0 10px 0;font-weight:600;color:var(--text-light);font-size:16px;}
+  .options{display:flex;gap:10px;flex-wrap:wrap;}
+  
+  /* Option button design */
+  .opt{
+    padding:10px 14px;border-radius:var(--radius);border:1px solid var(--input-border);background:rgba(0, 0, 0, 0.2);
+    cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px;
+    transition:all 0.2s ease-in-out;
+    color: var(--text-muted);
+  }
+  .opt:hover{border-color:var(--accent-hover);color:var(--text-light);}
+  .opt input{display:none}
+  .opt.selected{
+    background-color:var(--accent-color);color:white;border-color:var(--accent-color);
+    box-shadow:var(--shadow);
+  }
+  
+  /* Submit Button Style */
+  .btn{
+    display:inline-block;padding:10px 15px; /* Bahagyang liit para sa header */
+    background-color:var(--accent-color);color:white;
+    border-radius:var(--radius);border:0;cursor:pointer;font-weight:600;font-size:15px;
+    transition:background-color 0.2s ease-in-out, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(230, 47, 89, 0.4);
+    text-decoration: none; /* para gumana sa <a> tag */
+  }
+  .btn.form-submit { /* Para sa submit button sa loob ng form */
+    padding: 12px 18px; 
+    font-size: 16px; 
+    box-shadow: 0 4px 15px rgba(230, 47, 89, 0.4);
+  }
+  .btn:hover{background-color:var(--accent-hover);box-shadow: 0 6px 20px rgba(245, 93, 120, 0.6);}
+  .btn.ghost{
+    background:transparent;border:1px solid var(--input-border);color:var(--text-muted);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{background-color:rgba(255, 255, 255, 0.1);border-color:var(--accent-color);color:var(--accent-color);box-shadow:none;}
+  small.note{display:block;color:var(--text-muted);margin-top:10px;font-size:12px;}
+
+  /* Submission Complete Message */
+  .submission-complete {
+    text-align: center;
+    padding: 30px 20px; /* Niluwagan para hindi masikip */
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--input-border);
+    margin-bottom: 25px;
+    display: flex; /* Ginawang flex para ma-align ang message at button */
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .submission-complete h2 {
+    font-size: 1.8em;
+    color: var(--accent-color);
+    margin: 0;
+  }
+  .submission-complete p {
+    font-size: 1em;
+    margin: 0;
+  }
+  .submission-complete .btn {
+      width: auto;
+      min-width: 250px;
+      padding: 12px 18px;
+  }
+  /* NEW: Style for the status message when form is active */
+  #submissionStatusMessage {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--text-light);
+  }
+  
+
+  /* right column */
+  .right .summary{display:flex;flex-direction:column;gap:10px}
+  .teacher-card{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:var(--radius);border:1px solid var(--input-border);background-color:rgba(0, 0, 0, 0.2);}
+  .teacher-card strong{font-size:16px;color:var(--text-light);}
+  .teacher-card div:nth-child(1) {font-size:14px;color:var(--text-muted);}
+  
+  footer{margin-top:25px;text-align:center;color:var(--text-muted);font-size:12px;}
+
+  h3{margin-top:0;margin-bottom:15px;font-size:18px;color:var(--text-light);font-weight:600;}
+
+  /* responsive */
+  @media (max-width:800px){
+    .grid{grid-template-columns:1fr; gap:20px;}
+    .wrap{padding:15px; margin:20px auto;}
+    header{flex-direction:column; align-items:flex-start;}
+    .brand{margin-bottom:10px;}
+    .header-actions{flex-direction: column; align-items: flex-start;}
+    .submission-complete .btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">Datemex</div>
+        <div>
+          <h1>Faculty Performance Evaluation</h1>
+          <p class="lead" id="loggedInUserEmail"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+          <div class="help">Evaluate na Boss! <small>(for school requirents only)</small></div>
+          <a href="index.html" class="btn" id="backToLoginHeader">Back to Login</a>
+      </div>
+    </header>
+
+    <div class="grid">
+        <div class="left-content">
+            
+            <div id="submissionStatusMessage" style="display:none;"></div>
+
+            <div class="submission-complete" id="submissionCompleteMessage" style="display:none;">
+                <h2 id="completeMessageTitle">Submission Successful!</h2>
+                <p id="submissionMessageDetail"></p>
+                <a href="index.html" class="btn" id="submitAnotherRecordButton">Submit Another Record</a>
+            </div>
+
+            <div class="card" id="evaluationFormCard">
+                <form id="evalForm">
+                    <label for="studentName">Student Name</label>
+                    <input id="studentName" name="studentName" type="text" placeholder="Juan Dela Cruz" required>
+
+                    <label for="section">Section</label>
+                    <input id="section" name="section" type="text" placeholder="BSIT-1A" required>
+
+                    <label for="teacherSelect">Select Teacher</label>
+                    <select id="teacherSelect" onchange="populateSubjects()" required>
+                        </select>
+
+                    <label for="subjectSelect">Select Subject</label>
+                    <select id="subjectSelect" required>
+                        <option value="">-- select subject --</option>
+                    </select>
+
+                    <div style="margin:18px 0 12px 0;font-weight:700;font-size:16px;color:var(--text-light);">Evaluation (select one per item)</div>
+
+                    <div class="questions" id="questions">
+                        </div>
+
+                    <div style="display:flex;gap:10px;margin-top:20px;align-items:center">
+                        <button class="btn form-submit" type="submit">Submit Evaluation</button>
+                        <button class="btn ghost form-submit" type="button" onclick="resetForm()">Reset</button>
+                    </div>
+
+                    <small class="note">Note: Your responses are stored locally for demo only to our subject in Software Engineer of Sir. Loui Bacat</small>
+                </form>
+            </div>
+        </div>
+
+      <aside class="right">
+        <div class="card">
+          <h3 style="margin-top:0">Choose a Teacher</h3>
+          <div class="summary" id="teacherList">
+            </div>
+          <p class="help" style="margin-top:15px;">You can view your submission above.</p>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h3 style="margin-top:0">Student who submitted</h3>
+          <div id="submittedList" style="font-size:14px;color:var(--text-muted)"></div>
+          </div>
+      </aside>
+    </div>
+
+    <footer>Datamex College of Saint Adeline • Faculty Performance Evaluation Prototype</footer>
+  </div>
+
+<script>
+/* --------- Sample teachers and questions (editable) --------- */
+function loadTeachers(){
+  try {
+    const stored = JSON.parse(localStorage.getItem('datamex_teachers_v1'));
+    if (stored && stored.length > 0) return stored;
+  } catch(e){}
+  // fallback defaults (Dapat pareho ang listahan na ito sa dashboard)
+  return [
+    {id:1, name:'Sir Loui', subjects:['Mobile Tech', 'Data Com', 'Software Engineering', 'SIA']},
+    {id:2, name:'Sir Francia', subjects:['Human Interaction 2']},
+    {id:3, name:'Maam Mariane', subjects:['Morality', 'Values']},
+  ];
+}
+
+let TEACHERS = loadTeachers();
+
+// Binago ito para maikli lang ang lumabas sa alert() ng "View" button
+const QUESTIONS = [
+  "The teacher explains the lesson clearly.", 
+  "The teacher is approachable and helpful.",
+  "The teacher starts and ends the class on time.",
+  "The teacher uses effective teaching methods.",
+  "Overall, I am satisfied with this teacher’s performance."
+];
+
+const OPTIONS = [
+  {value:5,label:"Strongly Agree"},
+  {value:4,label:"Agree"},
+  {value:3,label:"Neutral"},
+  {value:2,label:"Disagree"},
+  {value:1,label:"Strongly Disagree"}
+];
+
+/* --------- Utilities: storage key & helpers --------- */
+const STORAGE_KEY = 'datamex_evaluations_v1';
+const FORM_STATE_KEY = 'datamex_form_state';
+const LOGGED_IN_EMAIL_KEY = 'datamex_current_email'; 
+const MAX_SUBMISSIONS = 2; // MAX ATTEMPTS (Set to 2)
+
+// Global variable for the current user's email
+let CURRENT_STUDENT_EMAIL = '';
+
+function loadStored(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(e){ return []; } }
+function saveStored(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function loadFormState(){ try{ return JSON.parse(localStorage.getItem(FORM_STATE_KEY)) || {}; }catch(e){ return {}; } }
+function saveFormState(state){ localStorage.setItem(FORM_STATE_KEY, JSON.stringify(state)); }
+
+/* --------- Check Submission Status & Hide/Show Form (UPDATED LOGIC) --------- */
+function checkSubmissionStatus(){
+    const email = localStorage.getItem(LOGGED_IN_EMAIL_KEY);
+    if (!email) {
+        alert("Session expired or no email entered. Please log in again.");
+        window.location.href = 'index.html';
+        return false;
+    }
+
+    CURRENT_STUDENT_EMAIL = email;
+    document.getElementById('loggedInUserEmail').textContent = `Evaluating as: ${email}`;
+
+    const evaluations = loadStored();
+    const submissionCount = evaluations.filter(e => e.email === email).length;
+    
+    const formCard = document.getElementById('evaluationFormCard');
+    const statusMsgDiv = document.getElementById('submissionStatusMessage');
+    const completeMsgDiv = document.getElementById('submissionCompleteMessage');
+    const completeTitle = document.getElementById('completeMessageTitle');
+    const detailMsg = document.getElementById('submissionMessageDetail');
+    const submitAnotherBtn = document.getElementById('submitAnotherRecordButton');
+    
+    // Default: Itago lahat ng messages
+    statusMsgDiv.style.display = 'none';
+    completeMsgDiv.style.display = 'none';
+
+    if (submissionCount >= MAX_SUBMISSIONS) {
+        // CASE 1: Limit Reached (2/2) - Itago ang Form, Ipakita ang Final Message
+        formCard.style.display = 'none';
+        document.querySelector('.right').style.display = 'none'; 
+        
+        completeMsgDiv.style.display = 'flex';
+        completeTitle.textContent = 'Submission Limit Reached';
+        detailMsg.innerHTML = `You have already submitted **${submissionCount}** evaluations, which is the maximum limit allowed.`;
+        submitAnotherBtn.style.display = 'none'; // Itago ang 'Submit Another' button kung max na
+
+        return true; 
+    } else if (submissionCount > 0) {
+        // CASE 2: May Previous Submission na (1/2) - Ipakita ang Form at Status
+        formCard.style.display = 'block';
+        document.querySelector('.right').style.display = 'block'; 
+
+        const attemptsLeft = MAX_SUBMISSIONS - submissionCount;
+        
+        // Ipakita ang status message
+        statusMsgDiv.style.display = 'block';
+        statusMsgDiv.innerHTML = `You have submitted ${submissionCount} of ${MAX_SUBMISSIONS} times. You can submit ${attemptsLeft} more time${attemptsLeft > 1 ? 's' : ''}.`;
+    } else {
+        // CASE 3: First Submission (0/2) - Ipakita ang Form at Walang Status Message
+        formCard.style.display = 'block';
+        document.querySelector('.right').style.display = 'block'; 
+    }
+
+    return false; // Hindi pa naabot ang limit
+}
+
+
+/* --------- Render teacher dropdown & teacher cards --------- */
+function populateTeachers(){
+  const sel = document.getElementById('teacherSelect');
+  sel.innerHTML = '<option value="">-- select teacher --</option>';
+  TEACHERS.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id; opt.textContent = t.name;
+    sel.appendChild(opt);
+  });
+
+  const list = document.getElementById('teacherList');
+  list.innerHTML = '';
+  TEACHERS.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'teacher-card';
+    const subjectList = Array.isArray(t.subjects) ? t.subjects.join(', ') : t.subjects;
+    el.innerHTML = `<div><strong>${t.name}</strong><div style="font-size:14px;color:var(--text-muted)">${subjectList}</div></div>
+    <div><button class="btn ghost" style="font-weight:600" onclick="previewStats(${t.id})">View</button></div>`;
+    list.appendChild(el);
+  });
+}
+
+function populateSubjects(){
+  const teacherId = Number(document.getElementById('teacherSelect').value);
+  const subjectSelect = document.getElementById('subjectSelect');
+  subjectSelect.innerHTML = '<option value="">-- select subject --</option>';
+
+  if (teacherId) {
+    const teacher = TEACHERS.find(t => t.id === teacherId);
+    if (teacher && teacher.subjects) {
+      const subjects = Array.isArray(teacher.subjects) ? teacher.subjects : [teacher.subjects];
+      subjects.forEach(subject => {
+        const opt = document.createElement('option');
+        opt.value = subject;
+        opt.textContent = subject;
+        subjectSelect.appendChild(opt);
+      });
+    }
+  }
+}
+
+/* --------- Render questions --------- */
+function renderQuestions(){
+  const qWrap = document.getElementById('questions');
+  qWrap.innerHTML = '';
+  const state = loadFormState();
+  QUESTIONS.forEach((q, qi) => {
+    const node = document.createElement('div'); node.className='q';
+    node.innerHTML = `<p>${qi+1}. ${q}</p><div class="options" data-q="${qi}"></div>`;
+    const opts = node.querySelector('.options');
+    OPTIONS.forEach(op=>{
+      const id = `q${qi}_opt${op.value}`;
+      const btn = document.createElement('label'); btn.className='opt'; btn.setAttribute('data-val',op.value);
+      btn.innerHTML = `<input type="radio" name="q${qi}" value="${op.value}"> ${op.label}`;
+      btn.addEventListener('click', ()=> {
+        // highlight
+        opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
+        btn.classList.add('selected');
+        // Save state immediately on click
+        saveFormState();
+      });
+      opts.appendChild(btn);
+    });
+    qWrap.appendChild(node);
+  });
+  // Restore radio button selections
+  if (state.answers) {
+    state.answers.forEach((val, qi) => {
+      const radio = document.querySelector(`input[name="q${qi}"][value="${val}"]`);
+      if (radio) {
+        radio.checked = true;
+        const parentLabel = radio.closest('label');
+        if (parentLabel) {
+            parentLabel.classList.add('selected');
+        }
+      }
+    });
+  }
+}
+
+/* --------- Form state saving --------- */
+function saveFormState(){
+  const state = {
+    studentName: document.getElementById('studentName').value,
+    section: document.getElementById('section').value,
+    teacherId: document.getElementById('teacherSelect').value,
+    subject: document.getElementById('subjectSelect').value,
+    answers: []
+  };
+  for(let i=0;i<QUESTIONS.length;i++){
+    const radios = document.getElementsByName('q'+i);
+    let value = null;
+    for(const r of radios) if(r.checked){ value = Number(r.value); break; }
+    state.answers.push(value);
+  }
+  localStorage.setItem(FORM_STATE_KEY, JSON.stringify(state));
+}
+
+function restoreFormState(){
+  const state = loadFormState();
+  if (state.studentName) document.getElementById('studentName').value = state.studentName;
+  if (state.section) document.getElementById('section').value = state.section;
+  if (state.teacherId) {
+    document.getElementById('teacherSelect').value = state.teacherId;
+    populateSubjects();
+  }
+  if (state.subject) {
+    document.getElementById('subjectSelect').value = state.subject;
+  }
+  renderQuestions();
+}
+
+/* --------- Form submit: validate and store locally (UPDATED SUCCESS LOGIC) --------- */
+document.getElementById('evalForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  // Check ulit kung naabot na ang limit
+  const evaluations = loadStored();
+  const submissionCount = evaluations.filter(e => e.email === CURRENT_STUDENT_EMAIL).length;
+
+  if (submissionCount >= MAX_SUBMISSIONS) {
+    alert(`Submission limit of ${MAX_SUBMISSIONS} reached for this email. You cannot submit again.`);
+    checkSubmissionStatus(); // I-display ang 'limit reached' message
+    return;
+  }
+
+  const name = document.getElementById('studentName').value.trim();
+  const section = document.getElementById('section').value.trim();
+  const teacherId = Number(document.getElementById('teacherSelect').value);
+  const subject = document.getElementById('subjectSelect').value.trim();
+
+  if(!name || !section || !teacherId || !subject){
+    alert('Please fill out all personal details (name, section, teacher, and subject).');
+    return;
+  }
+
+  const answers = [];
+  let allAnswered = true;
+  for(let i=0;i<QUESTIONS.length;i++){
+    const radios = document.getElementsByName('q'+i);
+    let value = null;
+    for(const r of radios) {
+      if(r.checked){ value = Number(r.value); break; }
+    }
+    if(value === null){
+      allAnswered = false;
+      break;
+    }
+    answers.push(value);
+  }
+  
+  if(!allAnswered){
+    alert('Please answer all evaluation questions.');
+    return;
+  }
+
+  const storage = loadStored();
+  const now = new Date(); 
+  
+  const date_submitted = now.toISOString().slice(0,10);
+  const time_submitted = now.toTimeString().split(' ')[0]; 
+
+  const payload = {
+    eval_id: Date.now(),
+    email: CURRENT_STUDENT_EMAIL, // Idagdag ang email dito
+    studentName: name, section, teacherId, subject,
+    answers, date_submitted, time_submitted 
+  };
+  storage.push(payload);
+  saveStored(storage);
+  
+  // Clear state at mag-display ng success message/status
+  localStorage.removeItem(FORM_STATE_KEY);
+  
+  // *** NEW SUCCESS MESSAGE DISPLAY ***
+  const totalSubmissions = submissionCount + 1;
+  const attemptsLeft = MAX_SUBMISSIONS - totalSubmissions;
+  
+  document.getElementById('evaluationFormCard').style.display = 'none';
+  document.getElementById('submissionStatusMessage').style.display = 'none'; // Itago ang status message
+  
+  const completeMsgDiv = document.getElementById('submissionCompleteMessage');
+  const completeTitle = document.getElementById('completeMessageTitle');
+  const detailMsg = document.getElementById('submissionMessageDetail');
+  const submitAnotherBtn = document.getElementById('submitAnotherRecordButton');
+
+  completeMsgDiv.style.display = 'flex';
+  completeTitle.textContent = 'Submission Successful!';
+  detailMsg.innerHTML = `You have completed submission **${totalSubmissions}** of **${MAX_SUBMISSIONS}**.`;
+  
+  if (attemptsLeft > 0) {
+      detailMsg.innerHTML += `<br>You can submit **${attemptsLeft} more** time${attemptsLeft > 1 ? 's' : ''}.`;
+      submitAnotherBtn.style.display = 'inline-block'; // Ipakita ang Submit Another Record
+      submitAnotherBtn.setAttribute('href', 'index.html'); // Ibalik sa login para sa bagong record
+  } else {
+      detailMsg.innerHTML += `<br>You have reached the maximum submission limit.`;
+      submitAnotherBtn.style.display = 'none'; // Itago ang button kung max na
+  }
+  
+  showSubmitted(); // I-update ang listahan sa kanan
+  resetForm(); // I-reset ang form sa background para ready sa next load
+});
+
+/* --------- View submitted list (this browser) --------- */
+function showSubmitted(){
+  const items = loadStored();
+  const wrap = document.getElementById('submittedList');
+  if(items.length===0){ wrap.innerHTML = '<div style="color:var(--text-muted)">No submissions yet on this browser.</div>'; return; }
+  wrap.innerHTML = '';
+  items.slice().reverse().forEach(it=>{
+    const t = TEACHERS.find(x=>x.id===it.teacherId);
+    
+    const dateTime = `${it.date_submitted || ''} ${it.time_submitted ? 'at ' + it.time_submitted : ''}`; 
+
+    const div = document.createElement('div');
+    div.style.padding='6px 0';
+    div.innerHTML = `<strong style="font-size:14px">${it.studentName}</strong> <span style="color:var(--text-muted);font-size:13px">• ${it.section}</span><div style="font-size:13px;color:var(--text-muted)">${t ? t.name : '—'} (${it.subject}) - **${dateTime.trim()}**</div>`;
+    wrap.appendChild(div);
+  });
+}
+
+/* --------- Preview aggregated stats for a teacher (computed from local data) --------- */
+function previewStats(tid){
+  const data = loadStored().filter(s=>s.teacherId===tid);
+  if(data.length===0){ alert('No submissions found for this teacher (this browser demo).'); return; }
+  
+  const subjects = {};
+  // Gumawa ng set para sa mga unique student (unique email)
+  const uniqueStudents = new Set();
+  data.forEach(d => {
+    if (!subjects[d.subject]) {
+      subjects[d.subject] = { submissions: 0, sums: Array(QUESTIONS.length).fill(0) };
+    }
+    d.answers.forEach((v, i) => subjects[d.subject].sums[i] += v);
+    subjects[d.subject].submissions++;
+    // I-store ang student name at email
+    uniqueStudents.add(`${d.studentName} (${d.email})`); 
+  });
+
+  const t = TEACHERS.find(x=>x.id===tid);
+  let msg = `STATS FOR: ${t.name}\n\n`;
+
+  // Display the list of students with their emails
+  msg += `Submitted Students (${uniqueStudents.size} unique users):\n`;
+  uniqueStudents.forEach(student => msg += `- ${student}\n`);
+  msg += `\n`;
+
+  for (const subject in subjects) {
+    const subData = subjects[subject];
+    const avg = subData.sums.map(v => Math.round((v / subData.submissions) * 100) / 100);
+    const totalAvg = Math.round((avg.reduce((a, b) => a + b, 0) / avg.length) * 100) / 100;
+    
+    msg += `Subject: ${subject} — Submissions: ${subData.submissions}\n`;
+    avg.forEach((a, i) => msg += `${i + 1}. ${QUESTIONS[i].substring(0, 30)}... — Avg: ${a}\n`);
+    msg += `Overall Avg: ${totalAvg}\n\n`;
+  }
+  
+  msg += `(5 = Strongly Agree, 1 = Strongly Disagree)`;
+  alert(msg);
+}
+
+/* --------- Helpers --------- */
+function resetForm(){ 
+  document.getElementById('evalForm').reset(); 
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  // Hindi na ire-remove ang FORM_STATE_KEY dito para 'di mawala ang form data habang nagfi-fill up
+  restoreFormState();
+}
+
+/* --------- initial render --------- */
+// Check muna kung may submission na ang email
+if (!checkSubmissionStatus()) {
+    // Kung wala pa, i-load ang form state at listeners
+    populateTeachers(); 
+    restoreFormState();
+    // I-save ang form state kada may pagbabago para hindi mawala
+    document.getElementById('studentName').addEventListener('input', saveFormState);
+    document.getElementById('section').addEventListener('input', saveFormState);
+    document.getElementById('teacherSelect').addEventListener('change', () => { populateSubjects(); saveFormState(); });
+    document.getElementById('subjectSelect').addEventListener('change', saveFormState);
+} else {
+    // Kung na-reach na ang limit, ipakita pa rin ang teacher list sa kanan
+    populateTeachers(); 
+}
+
+showSubmitted(); // I-display pa rin ang listahan ng submissions
+</script>
+</body>
+</html>

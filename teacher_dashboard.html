@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datamex - Teacher Dashboard</title>
+    <style>
+        /* CSS from your screenshot/theme */
+        :root {
+            --bg-dark-overlay: rgba(0, 0, 0, 0.7); 
+            --text-light: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-color: #e62f59; /* Red Button */
+            --accent-hover: #f55d78; 
+            --input-border: rgba(255, 255, 255, 0.3);
+            --radius: 10px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+            /* New colors for rating table */
+            --rating-high: #4CAF50; /* Green for High Agree */
+            --rating-low: #F44336; /* Red for Low Agree */
+            --rating-mid: #FFC107; /* Yellow for Neutral */
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text-light);
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(139, 0, 0, 0.3)), url('photo-1568142402902-1298fe147da9.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        .wrap {
+            max-width: 1000px; /* Dinagdagan natin ng konti ang width */
+            margin: 30px auto;
+            padding: 25px;
+            background-color: var(--bg-dark-overlay);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--input-border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius);
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        p.lead {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr; /* Binago ang column ratio */
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            border: 1px solid var(--input-border);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed var(--input-border);
+        }
+        
+        /* Select and button for results */
+        select#teacherSelectDashboard {
+            padding: 8px 10px;
+            border-radius: var(--radius);
+            border: 1px solid var(--input-border);
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--text-light);
+            font-size: 15px;
+            margin-right: 10px;
+            width: 180px; 
+            display: inline-block;
+        }
+        select#teacherSelectDashboard option {
+            background-color: var(--bg-dark-overlay);
+        }
+        
+        /* Table Styles for Submissions */
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .table-container table th, .table-container table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .table-container table th {
+            color: var(--accent-color);
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Styles for the NEW Detailed Results Table (inside Quick Stats card) */
+        #detailedResults h3 {
+            margin-top: 0;
+            font-size: 18px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--input-border);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        
+        #resultsTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        #resultsTable th, #resultsTable td {
+            padding: 8px 5px;
+            text-align: center;
+            border: 1px solid var(--input-border);
+        }
+        #resultsTable th {
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            position: sticky; top: 0; /* Sticky header for overflow */
+        }
+        #resultsTable td {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Color coding for scores */
+        .score-avg {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .score-4, .score-5 { color: var(--rating-high); }
+        .score-3 { color: var(--rating-mid); }
+        .score-1, .score-2 { color: var(--rating-low); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .wrap {
+                width: 95%;
+            }
+            select#teacherSelectDashboard {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .results > div:nth-child(3) button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <header>
+            <div class="brand">
+                <div class="logo">DM</div>
+                <div>
+                    <h1>Teacher Dashboard</h1>
+  
+                </div>
+            </div>
+            <a href="index.html" class="btn">Back to Login</a>
+        </header>
+
+        <div class="content-grid">
+            
+            <div class="card results">
+                <h2>Results</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">Select a teacher to view class averages and detailed rating breakdown.</p>
+                <div style="margin-bottom: 20px;">
+                    <select id="teacherSelectDashboard">
+                        <option value="">-- select teacher --</option>
+                    </select>
+                    <button class="btn" onclick="previewStats(Number(document.getElementById('teacherSelectDashboard').value))" style="padding: 9px 15px;">View Detailed Stats</button>
+                </div>
+
+                <h2>Recent Submissions (Full Data)</h2>
+                <div style="margin-bottom: 15px; color: var(--text-muted); font-size: 14px;">
+                    <p id="totalSubmissionsCount">Loading submissions...</p>
+                </div>
+                
+                <div class="table-container" style="overflow-x: auto;">
+                    <table id="submissionsTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Section</th>
+                                <th>Teacher</th>
+                                <th>Subject</th>
+                                <th>Date / Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+                
+            </div>
+            
+            <div class="card quick-stats">
+                <h2>Quick Stats</h2>
+                <div id="quickStatsSummary" style="font-size: 15px; margin-bottom: 15px;">
+                    <p>Total Submissions (all): <strong id="totalSubmissions">0</strong></p>
+                    <p>Unique Students (by Email): <strong id="uniqueStudents">0</strong></p>
+                    <p>Teachers Available: <strong id="totalTeachers">0</strong></p>
+                    <hr style="border-color: var(--input-border); margin: 15px 0;">
+                </div>
+                
+                <div id="detailedResults">
+                    <p style="color: var(--text-muted); text-align: center;">Select a teacher and click 'View Detailed Stats' to see the breakdown here.</p>
+                </div>
+
+  
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'datamex_evaluations_v1';
+        
+        // Dapat pareho ito sa teachers sa evaluation.html
+        function loadTeachers(){
+            try {
+                const stored = JSON.parse(localStorage.getItem('datamex_teachers_v1'));
+                if (stored && stored.length > 0) return stored;
+            } catch(e){}
+            // fallback defaults
+            return [
+                {id:1, name:'Sir Loui', subjects:['Mobile Tech', 'Data Com', 'Software Engineering', 'SIA']},
+                {id:2, name:'Sir Francia', subjects:['Human Interaction 2']},
+                {id:3, name:'Maam Mariane', subjects:['Morality', 'Values']},
+            ];
+        }
+
+        const TEACHERS = loadTeachers();
+
+        // Binago ang QUESTIONS para maging maikli at kasya sa table
+        const QUESTIONS = [
+            "1. Explains lesson clearly.",
+            "2. Approachable/helpful.",
+            "3. Starts/ends on time.",
+            "4. Effective methods.",
+            "5. Overall satisfaction."
+        ];
+        
+        const OPTIONS_LABELS = {
+            5: "Strongly Agree (5)",
+            4: "Agree (4)",
+            3: "Neutral (3)",
+            2: "Disagree (2)",
+            1: "Strongly Disagree (1)"
+        };
+
+
+        function loadSubmissions(){
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch(e) {
+                console.error("Error loading data from localStorage:", e);
+                return [];
+            }
+        }
+        
+        // Populates the dropdown menu
+        function populateTeacherDropdown(){
+            const sel = document.getElementById('teacherSelectDashboard');
+            sel.innerHTML = '<option value="">-- select teacher --</option>';
+            TEACHERS.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id; opt.textContent = t.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderSubmissionsTable() {
+            const submissions = loadSubmissions().reverse(); // Show latest first
+            const tableBody = document.querySelector('#submissionsTable tbody');
+            const totalSubmissionsElement = document.getElementById('totalSubmissions');
+            const uniqueStudentsElement = document.getElementById('uniqueStudents');
+            const totalTeachersElement = document.getElementById('totalTeachers');
+            
+            tableBody.innerHTML = ''; // Clear previous entries
+            
+            const uniqueEmails = new Set();
+
+            submissions.forEach(sub => {
+                const teacher = TEACHERS.find(t => t.id === sub.teacherId);
+                const teacherName = teacher ? teacher.name : 'Unknown';
+                const dateTime = `${sub.date_submitted || 'N/A'} ${sub.time_submitted || 'N/A'}`;
+                
+                uniqueEmails.add(sub.email);
+
+                const row = tableBody.insertRow();
+                
+                row.insertCell(0).textContent = sub.studentName || 'N/A';
+                row.insertCell(1).textContent = sub.email || 'N/A';
+                row.insertCell(2).textContent = sub.section || 'N/A';
+                row.insertCell(3).textContent = teacherName;
+                row.insertCell(4).textContent = sub.subject || 'N/A';
+                row.insertCell(5).textContent = dateTime;
+            });
+            
+            // Update Quick Stats Summary
+            totalSubmissionsElement.textContent = submissions.length;
+            uniqueStudentsElement.textContent = uniqueEmails.size;
+            totalTeachersElement.textContent = TEACHERS.length;
+            document.getElementById('totalSubmissionsCount').textContent = 
+                `Displaying ${submissions.length} total submissions from ${uniqueEmails.size} unique students.`;
+
+            if (submissions.length === 0) {
+                 const row = tableBody.insertRow();
+                 const cell = row.insertCell(0);
+                 cell.colSpan = 6;
+                 cell.textContent = "No evaluation submissions found yet on this browser.";
+                 cell.style.textAlign = 'center';
+                 cell.style.padding = '20px';
+                 cell.style.color = 'var(--text-muted)';
+            }
+        }
+        
+        /* --------- Generate Detailed Stats Table --------- */
+        function previewStats(tid){
+            const resultsDiv = document.getElementById('detailedResults');
+            
+            if (!tid) {
+                resultsDiv.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Please select a teacher first.</p>';
+                return;
+            }
+            
+            const teacher = TEACHERS.find(x=>x.id===tid);
+            const teacherName = teacher ? teacher.name : 'Unknown Teacher';
+            
+            const data = loadSubmissions().filter(s=>s.teacherId===tid);
+            if(data.length===0){ 
+                resultsDiv.innerHTML = `<p style="color: var(--rating-low); text-align: center;">No submissions found for ${teacherName} yet.</p>`;
+                return; 
+            }
+            
+            // Group by Subject and calculate stats
+            const subjectsData = {};
+            data.forEach(d => {
+                if (!subjectsData[d.subject]) {
+                    subjectsData[d.subject] = { submissions: 0, questionStats: Array(QUESTIONS.length).fill(0).map(() => ({ sum: 0, counts: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0} })) };
+                }
+                const subjectStats = subjectsData[d.subject];
+                
+                d.answers.forEach((v, i) => {
+                    const rating = Number(v);
+                    subjectStats.questionStats[i].sum += rating;
+                    if (rating >= 1 && rating <= 5) {
+                        subjectStats.questionStats[i].counts[rating]++;
+                    }
+                });
+                subjectStats.submissions++;
+            });
+
+            let html = `<h3>Detailed Results for ${teacherName}</h3>`;
+
+            for (const subject in subjectsData) {
+                const subData = subjectsData[subject];
+                const totalSubs = subData.submissions;
+                
+                html += `<div style="margin-top: 20px;">
+                    <p style="font-weight: bold; margin: 0 0 10px 0; font-size: 16px;">Subject: ${subject} (Submissions: ${totalSubs})</p>
+                    <div style="overflow-x: auto;">
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 200px; text-align: left;">Criterion</th>
+                                    <th>Avg (1-5)</th>
+                                    <th>5 (SA)</th>
+                                    <th>4 (A)</th>
+                                    <th>3 (N)</th>
+                                    <th>2 (D)</th>
+                                    <th>1 (SD)</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+
+                let overallSum = 0;
+                let validQuestions = 0;
+
+                subData.questionStats.forEach((qStat, i) => {
+                    if (totalSubs === 0) return;
+
+                    const avg = Math.round((qStat.sum / totalSubs) * 100) / 100;
+                    overallSum += avg;
+                    validQuestions++;
+                    
+                    let rowHtml = `<tr>
+                        <td style="text-align: left;">${QUESTIONS[i]}</td>
+                        <td class="score-avg score-${Math.round(avg)}">${avg.toFixed(2)}</td>`;
+
+                    // Add count and percentage for each rating (5 down to 1)
+                    for (let r = 5; r >= 1; r--) {
+                        const count = qStat.counts[r];
+                        const percentage = ((count / totalSubs) * 100).toFixed(0);
+                        rowHtml += `<td class="score-${r}">${count} (${percentage}%)</td>`;
+                    }
+                    rowHtml += `</tr>`;
+                    html += rowHtml;
+                });
+                
+                const finalOverallAvg = validQuestions > 0 ? Math.round((overallSum / validQuestions) * 100) / 100 : 0;
+                
+                html += `<tr style="border-top: 2px solid var(--accent-color);">
+                    <td style="text-align: right; font-weight: bold;">**Subject Overall Average**</td>
+                    <td class="score-avg score-${Math.round(finalOverallAvg)}" style="font-size: 16px;">**${finalOverallAvg.toFixed(2)}**</td>
+                    <td colspan="5"></td> 
+                </tr>`;
+
+                html += `</tbody></table></div></div>`;
+            }
+
+            resultsDiv.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTeacherDropdown();
+            renderSubmissionsTable();
+        });
+    </script>
+
+</body>
+</html>
